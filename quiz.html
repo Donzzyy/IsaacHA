@@ -1,0 +1,168 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Quiz</title>
+<link href="style.css" rel="stylesheet" type="text/css">
+</head>
+
+<body>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="foodchain.html">Food Chain</a>
+<a href="trophic.html">Trophic Levels</a>
+<a href="energy.html">Energy Flow</a>
+<a href="quiz.html">Test Quiz</a>
+</nav>
+
+<div class="container">
+
+<h1>Are you ready to test your knowledge?</h1>
+
+<form id="quizForm">
+
+<!-- QUESTION 1 -->
+<div class="card">
+<p>1. What is a Food chain?</p>
+
+<label><input type="radio" name="q1" value="1">
+A sequence showing how energy moves between organisms</label>
+
+<label><input type="radio" name="q1" value="0">
+A group of animals living together</label>
+
+<label><input type="radio" name="q1" value="0">
+A type of habitat</label>
+
+<label><input type="radio" name="q1" value="0">
+A plant that makes food</label>
+</div>
+
+<!-- QUESTION 2 -->
+<div class="card">
+<p>2. Which direction does energy flow in a food chain?</p>
+
+<label><input type="radio" name="q2" value="1">From Plants to Animals</label>
+<label><input type="radio" name="q2" value="0">From Animals to Plants</label>
+<label><input type="radio" name="q2" value="0">In a Circle</label>
+<label><input type="radio" name="q2" value="0">Randomly</label>
+</div>
+
+<!-- QUESTION 3 -->
+<div class="card">
+<p>3. Which of these is a producer?</p>
+
+<label><input type="radio" name="q3" value="0">Frog</label>
+<label><input type="radio" name="q3" value="1">Grass</label>
+<label><input type="radio" name="q3" value="0">Snake</label>
+<label><input type="radio" name="q3" value="0">Hawk</label>
+</div>
+
+<!-- QUESTION 4 -->
+<div class="card">
+<p>4. What do producers use to make their food?</p>
+
+<label><input type="radio" name="q4" value="0">Oxygen</label>
+<label><input type="radio" name="q4" value="0">Soil only</label>
+<label><input type="radio" name="q4" value="1">Sunlight</label>
+<label><input type="radio" name="q4" value="0">Carbon dioxide only</label>
+</div>
+
+<!-- QUESTION 5 -->
+<div class="card">
+<p>5. In Grass → Grasshopper → Frog → Snake, what is the frog?</p>
+
+<label><input type="radio" name="q5" value="0">Producer</label>
+<label><input type="radio" name="q5" value="0">Primary consumer</label>
+<label><input type="radio" name="q5" value="1">Secondary consumer</label>
+<label><input type="radio" name="q5" value="0">Decomposer</label>
+</div>
+
+<!-- QUESTION 6 -->
+<div class="card">
+<p>6. Which of these is a primary consumer?</p>
+
+<label><input type="radio" name="q6" value="0">Snake</label>
+<label><input type="radio" name="q6" value="1">Grasshopper</label>
+<label><input type="radio" name="q6" value="0">Hawk</label>
+<label><input type="radio" name="q6" value="0">Frog</label>
+</div>
+
+<!-- QUESTION 7 -->
+<div class="card">
+<p>7. Why is there less energy at higher levels?</p>
+
+<label><input type="radio" name="q7" value="0">Energy increases upward</label>
+<label><input type="radio" name="q7" value="1">Energy is lost as heat</label>
+<label><input type="radio" name="q7" value="0">Animals store all energy</label>
+<label><input type="radio" name="q7" value="0">Plants absorb extra energy</label>
+</div>
+
+<!-- QUESTION 8 -->
+<div class="card">
+<p>8. What happens if producers disappear?</p>
+
+<label><input type="radio" name="q8" value="0">Nothing changes</label>
+<label><input type="radio" name="q8" value="0">Only predators affected</label>
+<label><input type="radio" name="q8" value="1">Food chain collapses</label>
+<label><input type="radio" name="q8" value="0">Animals become plants</label>
+</div>
+
+<!-- QUESTION 9 -->
+<div class="card">
+<p>9. Which level has most energy?</p>
+
+<label><input type="radio" name="q9" value="0">Top predators</label>
+<label><input type="radio" name="q9" value="0">Secondary consumers</label>
+<label><input type="radio" name="q9" value="1">Producers</label>
+<label><input type="radio" name="q9" value="0">Decomposers</label>
+</div>
+
+<!-- QUESTION 10 -->
+<div class="card">
+<p>10. If grasshoppers decrease, what happens first?</p>
+
+<label><input type="radio" name="q10" value="0">Hawks disappear</label>
+<label><input type="radio" name="q10" value="1">Frogs decrease</label>
+<label><input type="radio" name="q10" value="0">Grass disappears</label>
+<label><input type="radio" name="q10" value="0">Snakes become plants</label>
+</div>
+
+</form>
+
+<br>
+<button onclick="calculateScore()">Submit Quiz</button>
+
+<h2 id="result"></h2>
+
+</div>
+
+<script>
+function calculateScore() {
+    let score = 0;
+
+    let answers = document.querySelectorAll('input[type="radio"]:checked');
+
+    answers.forEach(a => {
+        score += Number(a.value);
+    });
+
+    let result = "Score: " + score + "/10 - ";
+
+    if (score <= 4) {
+        result += "You need more practice 😕";
+    } 
+    else if (score <= 7) {
+        result += "Good effort 🙂";
+    } 
+    else {
+        result += "Excellent work 🔥";
+    }
+
+    document.getElementById("result").innerHTML = result;
+}
+</script>
+
+</body>
+</html>
